@@ -6,6 +6,9 @@ Security-related corrections are maintained for the latest public ACC v1 release
 and the current `main` branch. Older snapshots, forks, and independent
 implementations may require their own fixes.
 
+See [support and reporting channels](SUPPORT.md) and
+[how to verify a release](docs/security/VERIFY_RELEASE.md).
+
 ## Reporting A Vulnerability
 
 Do not open a public issue when a report includes an exploit, undisclosed
@@ -53,6 +56,52 @@ After a report is triaged, maintainers will coordinate a correction and public
 disclosure when one is required. Normative changes still follow ACC governance
 and compatibility rules. Reporter credit is preserved unless anonymity is
 requested.
+
+## Release security review
+
+These rules apply from the next ACC release after v1.0.6. The release
+maintainer records the candidate commit, checks and decisions in the
+[release checklist](docs/security/RELEASE_CHECKLIST.md). The rules cover
+the repository and its published reference tooling. Independent implementations
+run their own release reviews.
+
+### Dependency and license review
+
+Maintainers must resolve violations of the following software composition
+analysis (SCA) thresholds before release. They must fix high and critical
+dependency vulnerabilities confirmed to affect the candidate. They must
+remove or replace dependencies with incompatible licenses.
+
+Inspect the locked dependency paths and the license terms of the versions
+distributed. Prioritize confirmed impact and severity. After an update,
+repeat the audit and affected tests. The required `check` job runs
+`npm audit --audit-level=low` on pushes and pull requests. Its stricter
+failure threshold still applies. License compatibility requires separate
+review.
+
+### Static application security testing (SAST)
+
+Maintainers must fix confirmed high-severity and critical SAST findings
+before release. For each report, identify the affected file and revision,
+assess reachability and impact, and verify the fix against the candidate.
+Record the scope and limits of the analysis. This policy applies to reported
+findings. The current CI workflow has no required SAST job.
+
+### Recording decisions
+
+For a false positive or a finding assessed as **not affected**, keep the
+finding ID, affected version or code location, reasoning, supporting test
+or source reference, reviewer and date. Revisit the decision when its
+assumptions change. A disposition cannot override a failing required check.
+Keep sensitive evidence private and publish only a sanitized summary.
+
+## Credentials
+
+Use the platform's secret manager for automation credentials and restrict
+access to the job that needs them. Keep live credentials out of declarations,
+examples, test fixtures and logs. If a credential is exposed, revoke or
+rotate it promptly, review its use and report the incident privately.
+GitHub secret scanning and push protection help catch accidental disclosures.
 
 ## Project stewardship and security coordination
 

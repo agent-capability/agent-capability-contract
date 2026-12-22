@@ -1,7 +1,7 @@
 header:
   schema-version: 2.2.0
-  last-updated: '2026-11-11'
-  last-reviewed: '2026-10-12'
+  last-updated: '2026-12-22'
+  last-reviewed: '2026-12-22'
   url: https://raw.githubusercontent.com/agent-capability/agent-capability-contract/main/security-insights.yml
   comment: >-
     Security information for the ACC specification and repository-maintained
@@ -38,8 +38,10 @@ project:
   documentation:
     quickstart-guide: https://github.com/agent-capability/agent-capability-contract/blob/main/QUICKSTART.md
     detailed-guide: https://github.com/agent-capability/agent-capability-contract/blob/main/README.md
-    design: https://github.com/agent-capability/agent-capability-contract/blob/main/CONCEPTS.md
-    support-policy: https://github.com/agent-capability/agent-capability-contract/blob/main/SECURITY.md
+    design: https://github.com/agent-capability/agent-capability-contract/blob/main/ARCHITECTURE.md
+    support-policy: https://github.com/agent-capability/agent-capability-contract/blob/main/SUPPORT.md
+    release-process: https://github.com/agent-capability/agent-capability-contract/blob/main/docs/security/RELEASE_CHECKLIST.md
+    signature-verification: https://github.com/agent-capability/agent-capability-contract/blob/main/docs/security/VERIFY_RELEASE.md
 
 repository:
   url: https://github.com/agent-capability/agent-capability-contract
@@ -55,18 +57,53 @@ repository:
     url: https://github.com/agent-capability/agent-capability-contract/blob/main/LICENSE
   documentation:
     contributing-guide: https://github.com/agent-capability/agent-capability-contract/blob/main/CONTRIBUTING.md
+    review-policy: https://github.com/agent-capability/agent-capability-contract/blob/main/CONTRIBUTING.md#reviewing-a-change
+    dependency-management-policy: https://github.com/agent-capability/agent-capability-contract/blob/main/SECURITY.md#dependency-and-license-review
     governance: https://github.com/agent-capability/agent-capability-contract/blob/main/GOVERNANCE.md
     security-policy: https://github.com/agent-capability/agent-capability-contract/blob/main/SECURITY.md
+  release:
+    automated-pipeline: false
+    distribution-points:
+      - uri: https://github.com/agent-capability/agent-capability-contract/releases
+        comment: Tagged repository revisions and release notes.
+      - uri: https://www.npmjs.com/package/agent-capability-contract
+        comment: Reference authoring CLI, schema and example.
+    changelog: https://github.com/agent-capability/agent-capability-contract/blob/main/CHANGELOG.md
   security:
     assessments:
       self:
         name: Repository security self-assessment
         evidence: https://github.com/agent-capability/agent-capability-contract/blob/main/SECURITY_SELF_ASSESSMENT.md
         comment: >-
-          Maintainer assessment of the repository's scope, design, threats,
-          development practices and remaining gaps. This is not an independent
-          audit or a claim that all OSPS Baseline requirements pass.
+          The 2026-10-12 maintainer assessment documents the threat model
+          for its stated source baseline, development practices and remaining
+          gaps. It provides no independent audit or certification.
     tools:
+      - name: GitHub secret scanning
+        type: secret
+        rulesets: [default]
+        comment: >-
+          GitHub secret scanning and push protection were confirmed enabled
+          on 2026-12-22. GitHub runs these repository features independently
+          of the project's CI and release jobs. Alert details stay private.
+        integration:
+          adhoc: false
+          ci: false
+          release: false
+        results: {}
+      - name: npm audit
+        type: SCA
+        rulesets:
+          - npm audit --audit-level=low
+        comment: >-
+          The check job audits locked dependencies on push and pull request.
+          License compatibility and the disposition of findings are reviewed
+          separately under the release policy.
+        integration:
+          adhoc: true
+          ci: true
+          release: false
+        results: {}
       - name: OSPS Baseline Scanner (Privateer)
         type: other
         version: '0.31.0'
