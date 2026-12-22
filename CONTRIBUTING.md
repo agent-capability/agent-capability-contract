@@ -4,6 +4,46 @@ ACC is a contract. Changes should prioritize compatibility, clarity, and impleme
 
 Normative field or behavior proposals should follow the public process in [proposals/README.md](proposals/README.md) and begin from [proposals/TEMPLATE.md](proposals/TEMPLATE.md).
 
+## Build and test from source
+
+Use Git, Node.js 20 or later and npm. In a clean clone, select the
+revision you intend to test. The example below checks the current branch.
+The specification and schema are source files. The JavaScript validator runs
+directly, without compilation. See the [design and interface guide](ARCHITECTURE.md)
+for how these pieces fit together.
+
+```sh
+git clone https://github.com/agent-capability/agent-capability-contract.git
+cd agent-capability-contract
+git rev-parse HEAD
+npm ci
+npm audit --audit-level=low
+npm run check
+npm run validate:example
+npm pack --dry-run
+```
+
+Expect the repository checks, conformance vectors and Node tests to pass,
+and the example to print `PASS`. The dry run lists the authoring package
+contents. Use `npm pack` to produce the actual local tarball. The full
+specification and reference corpus live in the repository.
+
+## Reviewing a change
+
+Link the proposal or issue when applicable. Describe the compatibility
+impact, tests run and any untested behavior. Maintainers review the change
+against the criteria below and the [governance process](GOVERNANCE.md).
+The [Check workflow](.github/workflows/check.yml) runs the locked install,
+audit and `npm run check` on pushes and pull requests. The `check` job is
+required on `main`. Branch protection currently permits a merge without
+an independent approving review.
+
+Add a regression test for a validator or checker correction. When a change
+affects portable behavior, update the relevant [vectors](conformance/v1/README.md)
+and verify the expected results against the specification and binding.
+Keep the regression case when fixing the implementation. Use the
+[release checklist](docs/security/RELEASE_CHECKLIST.md) before publication.
+
 ## What Belongs In ACC
 
 Good candidates:
