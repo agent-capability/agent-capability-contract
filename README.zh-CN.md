@@ -56,11 +56,28 @@ ACC 管 reach：Agent 最多能触达哪些能力。
 无需全局安装即可运行已发布的校验器：
 
 ```bash
-npx --yes agent-capability-contract@1.0.6 validate ./openapi.yaml
+npx --yes agent-capability-contract@1.0.7 validate ./openapi.yaml
 ```
 
 校验器是非规范性的作者辅助工具。它不替代 ACC 规范、完整 OpenAPI
 Linter、业务授权或运行时 Conformance 测试。
+
+## 在本地评审契约变更
+
+在项目中安装后，可以直接对比包内的两份契约。
+
+```sh
+npm install --save-dev --save-exact agent-capability-contract@1.0.7
+examples=node_modules/agent-capability-contract/examples
+npx acc diff "$examples/review/before.yaml" "$examples/review/after.yaml"
+```
+
+`acc explain` 展示声明的实际含义，`acc simulate` 用模拟参数判断审批意图。
+原有 `acc-validate` 仍可使用。详见[使用示例与退出码说明](QUICKSTART.zh-CN.md)。
+
+用[敏感读取、批量导出、群发通知和退款示例](examples/effects/README.zh-CN.md)
+体验可选的 `--review-effects` 评审。实验注解不改变 ACC v1 判断。
+[JavaScript 与 Python 互操作检查](conformance/interop/README.md)可在本地复现策略结果。
 
 ## OpenAPI 绑定
 
@@ -81,7 +98,7 @@ x-agent-capability:
 
 规范性核心字段模型见 [SPEC.md](SPEC.md)，所有 Binding 必须遵守的公共接口要求见 [Binding Requirements](bindings/README.md)，首个载体映射见 [OpenAPI Binding](bindings/openapi.md)。
 
-ACC v1 声明固定使用 `version: 1`；规范仓通过 `v1.0.5` 这类 Tag 标记准确发布修订。产品和运行时版本与 ACC 规范版本完全独立。
+ACC v1 声明固定使用 `version: 1`；规范仓通过 `v1.0.7` 这类 Tag 标记准确发布修订。产品和运行时版本与 ACC 规范版本完全独立。
 
 ## 实现 ACC
 
@@ -118,9 +135,10 @@ DESIGN_RATIONALE.md           ACC 保持小核心的原因与相邻职责边界
 DESIGN_RATIONALE.zh-CN.md     设计依据与边界中文版
 LANDSCAPE.md                  相邻协议与治理层的非规范性分层说明
 IMPLEMENTATIONS.md            已知实现与声明口径
-RELEASE_NOTES_v1.0.6.md       当前 ACC v1 补丁发布摘要
-RELEASE_NOTES_v1.0.5.md       上一版 ACC v1 补丁发布摘要
-RELEASE_NOTES_v1.0.4.md       上一个 ACC v1 补丁发布摘要
+RELEASE_NOTES_v1.0.7.md       当前 ACC v1 补丁发布摘要
+RELEASE_NOTES_v1.0.6.md       上一版 ACC v1 补丁发布摘要
+RELEASE_NOTES_v1.0.5.md       更早的 ACC v1 补丁发布摘要
+RELEASE_NOTES_v1.0.4.md       更早的 ACC v1 补丁发布摘要
 RELEASE_NOTES_v1.0.3.md       更早的 ACC v1 补丁发布摘要
 RELEASE_NOTES_v1.0.2.md       更早的 ACC v1 补丁发布摘要
 RELEASE_NOTES_v1.0.1.md       更早的 ACC v1 补丁发布摘要

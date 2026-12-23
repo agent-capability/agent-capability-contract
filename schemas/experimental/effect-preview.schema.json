@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Experimental OpenAPI operation annotation x-acc-effect-preview",
+  "description": "Offline review only. This annotation is outside the ACC v1 declaration.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["kinds", "target", "cardinality", "data", "reversibility"],
+  "properties": {
+    "kinds": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["read", "compute", "request", "change", "export", "notify", "transfer", "delete"]
+      }
+    },
+    "target": {
+      "type": "string",
+      "description": "Object class only. Never an object ID, person, account or destination.",
+      "pattern": "^[a-z][a-z0-9._-]{0,79}$"
+    },
+    "cardinality": { "enum": ["single", "bulk", "unknown"] },
+    "data": { "enum": ["public", "internal", "sensitive", "unknown"] },
+    "reversibility": { "enum": ["not_applicable", "reversible", "irreversible", "unknown"] },
+    "rationale": { "type": "string", "pattern": "\\S", "maxLength": 500 }
+  }
+}

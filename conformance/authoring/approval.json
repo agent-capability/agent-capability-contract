@@ -1,0 +1,74 @@
+{
+  "parameter_schema": {
+    "type": "object",
+    "required": ["priority"],
+    "properties": {
+      "priority": { "type": "string", "enum": ["normal", "urgent"] },
+      "amount": { "type": ["number", "null"] }
+    }
+  },
+  "variants": [
+    {
+      "name": "urgent first",
+      "approval": { "when": [
+        { "param": "priority", "op": "==", "value": "urgent" },
+        { "param": "amount", "op": ">", "value": 1000 }
+      ] }
+    },
+    {
+      "name": "amount first",
+      "approval": { "when": [
+        { "param": "amount", "op": ">", "value": 1000 },
+        { "param": "priority", "op": "==", "value": "urgent" }
+      ] }
+    },
+    {
+      "name": "amount only",
+      "approval": { "when": [{ "param": "amount", "op": ">", "value": 1000 }] }
+    },
+    { "name": "always", "approval": { "required": true } },
+    { "name": "typo", "approval": { "requried": true }, "warning": "acc_field_possible_typo" }
+  ],
+  "cases": [
+    {
+      "args": { "priority": "urgent" },
+      "expected": ["approval_required", "approval_required", "indeterminate", "approval_required", "no_approval_intent"]
+    },
+    {
+      "args": { "priority": "urgent", "amount": null },
+      "expected": ["approval_required", "approval_required", "indeterminate", "approval_required", "no_approval_intent"]
+    },
+    {
+      "args": { "priority": "urgent", "amount": 1000 },
+      "expected": ["approval_required", "approval_required", "no_approval_intent", "approval_required", "no_approval_intent"]
+    },
+    {
+      "args": { "priority": "urgent", "amount": 1001 },
+      "expected": ["approval_required", "approval_required", "approval_required", "approval_required", "no_approval_intent"]
+    },
+    {
+      "args": { "priority": "urgent", "amount": "1001" },
+      "expected": ["reject_invalid_arguments", "reject_invalid_arguments", "reject_invalid_arguments", "reject_invalid_arguments", "reject_invalid_arguments"]
+    },
+    {
+      "args": { "priority": "normal" },
+      "expected": ["indeterminate", "indeterminate", "indeterminate", "approval_required", "no_approval_intent"]
+    },
+    {
+      "args": { "priority": "normal", "amount": null },
+      "expected": ["indeterminate", "indeterminate", "indeterminate", "approval_required", "no_approval_intent"]
+    },
+    {
+      "args": { "priority": "normal", "amount": 1000 },
+      "expected": ["no_approval_intent", "no_approval_intent", "no_approval_intent", "approval_required", "no_approval_intent"]
+    },
+    {
+      "args": { "priority": "normal", "amount": 1001 },
+      "expected": ["approval_required", "approval_required", "approval_required", "approval_required", "no_approval_intent"]
+    },
+    {
+      "args": { "priority": "normal", "amount": "1001" },
+      "expected": ["reject_invalid_arguments", "reject_invalid_arguments", "reject_invalid_arguments", "reject_invalid_arguments", "reject_invalid_arguments"]
+    }
+  ]
+}

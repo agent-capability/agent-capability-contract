@@ -2,7 +2,7 @@
 
 状态：非规范性的证据索引
 
-复查日期：2026-11-04
+复查日期：2026-12-23
 
 [English](CONFORMANCE_STATUS.md)
 
@@ -12,13 +12,13 @@
 
 | 维度 | 证据与当前状态 | 限制 |
 |---|---|---|
-| 已发布契约基线 | [ACC v1.0.6](RELEASE_NOTES_v1.0.6.md)，Tag [`v1.0.6`](https://github.com/agent-capability/agent-capability-contract/tree/v1.0.6) | 声明使用 `version: 1`；规范修订与实现版本分别记录。 |
-| 本次复查仓库材料 | [`v1.0.6` 源码树](https://github.com/agent-capability/agent-capability-contract/tree/v1.0.6)（保留此前已公开证据索引与安全资料） | 后续文档和仓库检查本身不表示新的规范发布。 |
+| 已发布契约基线 | [ACC v1.0.7](RELEASE_NOTES_v1.0.7.md)，Tag [`v1.0.7`](https://github.com/agent-capability/agent-capability-contract/tree/v1.0.7) | 声明使用 `version: 1`；规范修订与实现版本分别记录。 |
+| 本次复查仓库材料 | [`v1.0.7` 源码树](https://github.com/agent-capability/agent-capability-contract/tree/v1.0.7)（保留此前已公开证据索引与安全资料） | 后续文档和仓库检查本身不表示新的规范发布。 |
 | 规范 | [ACC v1 稳定核心](SPEC.md) | 语义稳定不证明部署安全或生态已广泛采用。 |
 | 生态 | [早期采用](README.zh-CN.md) | 登记规模、证据深度与规范稳定性是不同维度。 |
 | Conformance 流程 | [Profiles](conformance/PROFILES.md)、[自评](conformance/SELF_ASSESSMENT.md)、参考向量 | 不声称存在官方认证计划。 |
 
-v1.0.6 保留 v1.0.5 的核心语义、Schema、Binding 和原26条向量，新增22条风险优先级样例，并修正参照器在GET＋显式readonly:false＋省略risk时错误返回low的问题；既有Binding要求medium。先前的26条检查未覆盖该组合。
+v1.0.7 保留 v1.0.6 的 48 条向量和既有 Binding，修正声明 Schema 对审批条件的校验，新增离线评审工具。[本地互操作检查](conformance/interop/README.md)在相同输入下对照 JavaScript、Python 和固定预期，共 163 项。115 个补充用例不计入正式语料。
 
 ## 九个核心字段
 
@@ -60,7 +60,7 @@ Parser 与 Generator 声明需写明 Binding；Policy Component 声明需写明�
 | 语法与编写辅助 | [Schema](schemas/acc.v1.schema.json)、[`acc-validate` CLI](bin/acc-validate.mjs)、[校验器](lib/openapi-validator.mjs)、[作者校验器/CLI 测试](test/) | 编写辅助工具检查所支持的声明和输入映射，不是完整 OpenAPI Linter、运行时或业务授权权威。 |
 | Corpus 一致性 | [参考 oracle](scripts/check-conformance.mjs)；`npm run conformance:check` | 检查已提供向量与参考预期一致；通过不代表运行了某个外部实现。 |
 | 仓库检查 | [`npm run check`](package.json)、[检查工作流](.github/workflows/check.yml) | 文档/链接、向量及作者工具检查，不是部署或运行时验收。 |
-| 实现 adapter | [自评模板](conformance/SELF_ASSESSMENT.md)、[覆盖索引](conformance/v1/COVERAGE.zh-CN.md) | 将适用向量送入指定实现的公开接口并保留其结果；本索引不提供新的 adapter 结果。 |
+| 实现 adapter | [自评模板](conformance/SELF_ASSESSMENT.md)、[覆盖索引](conformance/v1/COVERAGE.zh-CN.md) | 将适用向量送入指定实现的公开接口并保留其结果；外部 adapter 的结果需另行举证。 |
 | 集成 | [检查清单](conformance/README.md)、[实现者指南](IMPLEMENTER_GUIDE.md)、[业务工作表](examples/BUSINESS_RISK_EXAMPLES.zh-CN.md) | 分派、主体、审批、持久化和恢复声明需要实际边界的证据；示例不是预先通过的集成测试。 |
 
 审批向量中的 `allow` 表示受测条件不产生审批意图，不是最终授权。`scope_allowed` 和 `trusted_subject` 同样是预先提供的输入，不是已经验证的身份或网络观察。
@@ -73,7 +73,7 @@ Parser 与 Generator 声明需写明 Binding；Policy Component 声明需写明�
 |---|---|---|---|---|---|
 | BailingHub | Runtime | v1 | Self-declared | 2026-07-11 | [登记条目及其中的公开实现链接](IMPLEMENTATIONS.md) |
 
-该条目没有把 BailingHub 登记为全部 Profile，没有固定当前实现 Commit，也不构成独立 Conformance 评估。本索引不增加第二家实现或独立互操作结果。本仓库的作者校验器不是另一条已登记的 Runtime 实现。
+该条目没有把 BailingHub 登记为全部 Profile，没有固定当前实现 Commit，也不构成独立 Conformance 评估。本仓库两套本地策略实现共用业务样例的 OpenAPI 读取结果，没有新增 Runtime 登记或外部互操作声明。
 
 覆盖索引的实现列仍为 **Not run**：它描述 corpus，没有执行外部实现。这个状态不否定登记中的自声明，也不证明实现不支持该功能；它表示该索引没有提供指定 adapter/集成观察。
 

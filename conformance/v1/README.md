@@ -2,7 +2,7 @@
 
 Status: Reference conformance corpus
 
-Specification release: 1.0.6
+Specification release: 1.0.7
 
 Declaration compatibility family: ACC v1
 
@@ -23,13 +23,19 @@ The vectors complement the human checklist in [../README.md](../README.md). They
 |---|---|
 | `declaration` | Whether the ACC object is structurally valid and whether its major version is supported. |
 | `exposure` | Whether a capability may be exposed for the supplied scope policy and trusted-subject availability. |
-| `approval` | Whether valid invocation arguments allow execution, require approval, or must be rejected. |
+| `approval` | Whether arguments are invalid or the rules produce approval intent. `allow` means no approval intent. It grants no authority. |
 | `risk-default` | The effective ACC risk when it is explicit or inferred from method and readonly hint. |
 | `audit-hint` | Whether the broad ACC sensitivity hint is present. |
 
+The repository separately checks [authoring regression cases](../authoring/README.md).
+They are excluded from the released vector counts and profile claims.
+
 ## Using The Corpus
 
-The v1.0.6 corpus contains 48 vectors, including 24 `risk-default`
+The v1.0.7 corpus retains all 48 vectors from v1.0.6 with identical inputs
+and expectations. Only the specification release marker changed. The
+[local comparison](../interop/README.md) also exercises separate authoring
+cases. The released corpus includes 24 `risk-default`
 cases: GET/POST × omitted/false/true `execution.readonly` ×
 omitted/low/medium/high `risk.level`. Explicit risk takes precedence; explicit
 readonly takes precedence over the binding-native GET fallback. These cases

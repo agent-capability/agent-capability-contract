@@ -1,6 +1,6 @@
 {
   "name": "agent-capability-contract",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "private": false,
   "description": "ACC is the capability declaration contract for A2B, Agent-to-Business.",
   "license": "Apache-2.0",
@@ -10,13 +10,17 @@
     "url": "git+https://github.com/agent-capability/agent-capability-contract.git"
   },
   "bin": {
+    "acc": "bin/acc-validate.mjs",
     "acc-validate": "bin/acc-validate.mjs"
   },
   "files": [
     "bin/",
     "lib/",
     "schemas/acc.v1.schema.json",
+    "schemas/experimental/effect-preview.schema.json",
+    "examples/effects/",
     "examples/openapi-order-service.yaml",
+    "examples/review/",
     "QUICKSTART.md",
     "QUICKSTART.zh-CN.md"
   ],
@@ -35,8 +39,10 @@
     "ai-agents"
   ],
   "scripts": {
+    "acc": "node bin/acc-validate.mjs",
     "check": "node scripts/check.mjs && node scripts/check-conformance.mjs && node --test",
     "conformance:check": "node scripts/check-conformance.mjs",
+    "interop:check": "python3 -I -B conformance/interop/test_policy.py && node conformance/interop/check.mjs",
     "test": "node --test",
     "validate:example": "node bin/acc-validate.mjs examples/openapi-order-service.yaml"
   },

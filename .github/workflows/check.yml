@@ -26,3 +26,5 @@ jobs:
         run: npm audit --audit-level=low
       - name: Run repository checks
         run: npm run check
+      - name: Compare JavaScript and Python policy results
+        run: npm run interop:check

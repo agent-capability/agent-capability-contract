@@ -2,7 +2,7 @@
 
 Status: Non-normative evidence index
 
-Reviewed: 2026-11-04
+Reviewed: 2026-12-23
 
 [简体中文](CONFORMANCE_STATUS.zh-CN.md)
 
@@ -12,13 +12,13 @@ This index brings together existing ACC requirements, reference coverage, implem
 
 | Dimension | Evidence and current state | Limit |
 |---|---|---|
-| Released contract baseline | [ACC v1.0.6](RELEASE_NOTES_v1.0.6.md), tag [`v1.0.6`](https://github.com/agent-capability/agent-capability-contract/tree/v1.0.6) | Declarations use `version: 1`; specification revisions and implementation versions are separate. |
-| Repository material reviewed | [`v1.0.6` source tree](https://github.com/agent-capability/agent-capability-contract/tree/v1.0.6), retaining the previously published evidence index and security documentation | Later documentation and repository checks do not themselves announce a new specification release. |
+| Released contract baseline | [ACC v1.0.7](RELEASE_NOTES_v1.0.7.md), tag [`v1.0.7`](https://github.com/agent-capability/agent-capability-contract/tree/v1.0.7) | Declarations use `version: 1`; specification revisions and implementation versions are separate. |
+| Repository material reviewed | [`v1.0.7` source tree](https://github.com/agent-capability/agent-capability-contract/tree/v1.0.7), retaining the previously published evidence index and security documentation | Later documentation and repository checks do not themselves announce a new specification release. |
 | Specification | [Stable ACC v1 core](SPEC.md) | Stable semantics do not establish deployment safety or broad ecosystem adoption. |
 | Ecosystem | [Early adoption](README.md) | Registry size and evidence depth are separate from specification stability. |
 | Conformance process | [Profiles](conformance/PROFILES.md), [self-assessment](conformance/SELF_ASSESSMENT.md), reference vectors | No official certification program is claimed. |
 
-v1.0.6 retains the v1.0.5 core semantics, schema, binding, and original 26 vectors. It adds 22 risk-precedence cases and corrects the reference oracle for GET with explicit readonly:false and omitted risk: the binding requires medium, while the old oracle returned low. The original 26 checks did not cover that combination.
+v1.0.7 retains the 48 vectors and binding from v1.0.6, corrects approval checks in the declaration schema and adds offline review tools. The [local interoperability check](conformance/interop/README.md) compares JavaScript, Python and fixed expectations on 163 cases. The 115 supplementary checks stay outside the published corpus.
 
 ## Nine Core Fields
 
@@ -60,7 +60,7 @@ The [ACC v1 corpus](conformance/v1/README.md) contains **48 vectors**: declarati
 | Syntax and authoring | [Schema](schemas/acc.v1.schema.json), [`acc-validate` CLI](bin/acc-validate.mjs), [validator](lib/openapi-validator.mjs), [authoring/CLI tests](test/) | An authoring aid checks supported declarations and input mappings. It is not a full OpenAPI linter, runtime, or business authorization authority. |
 | Corpus consistency | [Reference oracle](scripts/check-conformance.mjs); `npm run conformance:check` | Checks the supplied vectors against their reference expectations. A passing result does not execute a named external implementation. |
 | Repository checks | [`npm run check`](package.json), [check workflow](.github/workflows/check.yml) | Documentation/link, corpus, and authoring-tool checks; not deployment or runtime acceptance. |
-| Implementation adapter | [Self-assessment template](conformance/SELF_ASSESSMENT.md), [coverage index](conformance/v1/COVERAGE.md) | Feed applicable vectors through the named implementation's public interface and retain its outcomes. This index supplies no new adapter result. |
+| Implementation adapter | [Self-assessment template](conformance/SELF_ASSESSMENT.md), [coverage index](conformance/v1/COVERAGE.md) | Feed applicable vectors through the named implementation's public interface and retain its outcomes. External adapter results require separate evidence. |
 | Integration | [Checklist](conformance/README.md), [implementer's guide](IMPLEMENTER_GUIDE.md), [business worksheet](examples/BUSINESS_RISK_EXAMPLES.md) | Dispatch, subject, approval, persistence, and recovery claims need evidence for the actual boundary. Examples are not pre-passed integration tests. |
 
 `allow` in an approval vector means that the tested condition does not create approval intent; it does not grant final permission. Likewise, `scope_allowed` and `trusted_subject` are supplied inputs, not verified identities or network observations.
@@ -73,7 +73,7 @@ At the review date, [IMPLEMENTATIONS.md](IMPLEMENTATIONS.md) contains one entry:
 |---|---|---|---|---|---|
 | BailingHub | Runtime | v1 | Self-declared | 2026-07-11 | [Registry entry and its public implementation link](IMPLEMENTATIONS.md) |
 
-That row does not register BailingHub under every profile, pin a current implementation commit, or constitute an independent conformance assessment. No second implementation or independent interoperability result is added by this index. The authoring validator in this repository is not an additional registered Runtime implementation.
+That row does not register BailingHub under every profile, pin a current implementation commit, or constitute an independent conformance assessment. The repository’s two local policy evaluators share an OpenAPI reader for the business fixtures. They add no registered Runtime or external interoperability claim.
 
 The coverage index's implementation columns remain **Not run**: it describes the corpus and does not exercise an external implementation. That status does not erase the registry's self-declaration or prove that the implementation lacks support. It identifies the absence of the specific adapter/integration observation in that index.
 

@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: ACC change review example
+  version: 1.1.0
+  description: Intentionally weaker controls for diff tests only. Do not deploy.
+paths:
+  /customers/{id}:
+    get:
+      operationId: readCustomer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: {type: string}
+      x-agent-capability:
+        version: 1
+        enabled: true
+        scope: customer.read
+        subject: {required: true}
+        audit: {sensitive: true}
+      responses:
+        '200': {description: One customer}
+  /customers/export:
+    get:
+      operationId: exportCustomers
+      x-agent-capability:
+        version: 1
+        enabled: true
+        scope: customer.read
+        risk: {level: high}
+        subject: {required: true}
+        audit: {sensitive: true}
+      responses:
+        '200': {description: Customer export}
+  /refunds/request:
+    post:
+      operationId: requestRefund
+      summary: Create a review request without transferring funds
+      x-agent-capability:
+        version: 1
+        enabled: true
+        scope: refund.request.create
+        risk: {level: medium}
+        subject: {required: false}
+        approval:
+          required: false
+          when:
+            - {param: amount, op: '>', value: 1000}
+            - {param: priority, op: '==', value: urgent}
+        audit: {sensitive: true}
+        execution: {readonly: false, idempotent: false}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [priority]
+              properties:
+                priority: {type: string, enum: [normal, urgent]}
+                amount: {type: [number, 'null']}
+      responses:
+        '202': {description: Request received}

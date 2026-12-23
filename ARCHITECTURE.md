@@ -26,6 +26,9 @@ the author, runtime and receiving system.
 | --- | --- | --- |
 | Declaration author | OpenAPI 3.0.x or 3.1.x YAML or JSON with operation-level ACC v1 declarations | [Example](examples/openapi-order-service.yaml) and [quickstart](QUICKSTART.md) |
 | CLI user or CI job | `acc-validate [validate] [--format human\|json] [--strict] <file...>` prints diagnostics. Exit 0 means success, 1 means validation failed, 2 means usage error. Strict mode counts warnings as failures. | [CLI](bin/acc-validate.mjs) and [validator](lib/openapi-validator.mjs) |
+| Contract reviewer | `acc explain` summarizes declarations, `acc diff` compares method and path within a service, and `acc simulate` checks local JSON arguments and hypothetical context. | [Quickstart](QUICKSTART.md#5-review-a-change-offline), [shared semantics](lib/semantics.mjs), [input mapping](lib/inputs.mjs) |
+| Effect reviewer | The optional `--review-effects` flag reads an operation annotation only in explain and diff. Simulation and the v1 declaration schema remain separate. | [Draft](proposals/effect-preview.md) and [examples](examples/effects/README.md) |
+| Policy component author | The local comparison runs two evaluators over bound JSON inputs. Only the JavaScript reader resolves OpenAPI documents. | [Interoperability checks](conformance/interop/README.md) |
 | Parser or runtime implementer | [Versioned vectors](conformance/v1/vectors.json) pair inputs with observable outcomes. The [reference checker](scripts/check-conformance.mjs) tests corpus consistency. | [Profiles](conformance/PROFILES.md) and [coverage](conformance/v1/COVERAGE.md) |
 
 The repository exposes no hosted execution API. The

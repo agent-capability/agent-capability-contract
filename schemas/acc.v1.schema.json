@@ -55,10 +55,25 @@
             "type": "object",
             "additionalProperties": true,
             "required": ["param", "op"],
+            "allOf": [
+              {
+                "if": { "properties": { "op": { "not": { "const": "exists" } } }, "required": ["op"] },
+                "then": { "required": ["value"] }
+              },
+              {
+                "if": { "properties": { "op": { "enum": [">", ">=", "<", "<="] } }, "required": ["op"] },
+                "then": { "properties": { "value": { "type": "number" } } }
+              },
+              {
+                "if": { "properties": { "op": { "const": "in" } }, "required": ["op"] },
+                "then": { "properties": { "value": { "type": "array" } } }
+              }
+            ],
             "properties": {
               "param": {
                 "type": "string",
-                "minLength": 1
+                "minLength": 1,
+                "pattern": "^[^.]+(?:\\.[^.]+)*$"
               },
               "op": {
                 "type": "string",
