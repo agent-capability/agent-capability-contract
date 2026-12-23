@@ -6,6 +6,10 @@ Use [TEMPLATE.md](TEMPLATE.md) for a new proposal.
 
 ## Current Drafts
 
+- [Effect descriptions for contract review](effect-preview.md) explores optional business impact metadata on an OpenAPI operation. The experiment does not extend ACC v1 core.
+
+- [Approval comparisons on partial input](approval-partial-inputs.md) records the local tools' handling of optional and nullable operands. Its proposed unresolved outcome is outside the published v1 corpus.
+
 - [Agent-Facing Capability Deprecation](agent-facing-deprecation.md) records a minimal advisory deprecation candidate. It is not part of released ACC v1 and currently lacks the independent implementation evidence required for review.
 
 ## States

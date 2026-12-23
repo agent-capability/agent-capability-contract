@@ -1,0 +1,71 @@
+{
+  "contacts": {
+    "readContact": {
+      "risk": "medium", "audit_sensitive": true, "exposed_without_subject": false,
+      "samples": [
+        [{ "id": "c1" }, "no_approval_intent"],
+        [{}, "reject_invalid_arguments"]
+      ]
+    },
+    "exportContacts": {
+      "risk": "high", "audit_sensitive": true, "exposed_without_subject": false,
+      "samples": [
+        [{ "group": "team" }, "approval_required"],
+        [{ "group": "" }, "reject_invalid_arguments"]
+      ]
+    },
+    "sendNotices": {
+      "risk": "high", "audit_sensitive": true, "exposed_without_subject": false,
+      "samples": [
+        [{ "recipients": ["c1", "c2"], "template": "delivery" }, "approval_required"],
+        [{ "recipients": [], "template": "delivery" }, "reject_invalid_arguments"],
+        [{ "recipients": ["c1"], "template": "other" }, "reject_invalid_arguments"]
+      ]
+    }
+  },
+  "needs-review": {
+    "readContact": {
+      "risk": "low", "audit_sensitive": false, "exposed_without_subject": true,
+      "samples": [[{ "id": "c1" }, "no_approval_intent"]]
+    },
+    "exportContacts": {
+      "risk": "low", "audit_sensitive": true, "exposed_without_subject": false,
+      "samples": [[{ "group": "team" }, "no_approval_intent"]]
+    },
+    "sendNotices": {
+      "risk": "high", "audit_sensitive": true, "exposed_without_subject": false,
+      "samples": [[{ "recipients": ["c1", "c2"], "template": "delivery" }, "no_approval_intent"]]
+    }
+  },
+  "refunds": {
+    "quoteRefund": {
+      "risk": "low", "audit_sensitive": true, "exposed_without_subject": false,
+      "samples": [[{ "order_id": "a1", "amount_minor": 100001 }, "no_approval_intent"]]
+    },
+    "requestRefund": {
+      "risk": "medium", "audit_sensitive": true, "exposed_without_subject": false,
+      "samples": [
+        [{ "order_id": "a1", "amount_minor": 100000 }, "no_approval_intent"],
+        [{ "order_id": "a1", "amount_minor": 100001 }, "approval_required"],
+        [{ "order_id": "a1", "amount_minor": "100001" }, "reject_invalid_arguments"],
+        [{ "order_id": "a1", "amount_minor": true }, "reject_invalid_arguments"]
+      ]
+    },
+    "settleRefund": {
+      "risk": "high", "audit_sensitive": true, "exposed_without_subject": false,
+      "samples": [
+        [{ "order_id": "a1", "amount_minor": 1 }, "approval_required"],
+        [{ "order_id": "a1", "amount_minor": 0 }, "reject_invalid_arguments"]
+      ]
+    },
+    "settleBatch": {
+      "risk": "high", "audit_sensitive": true, "exposed_without_subject": false,
+      "samples": [
+        [{ "transfers": [{ "order_id": "a1", "amount_minor": 1 }, { "order_id": "a2", "amount_minor": 2 }] }, "approval_required"],
+        [{ "transfers": [] }, "reject_invalid_arguments"],
+        [{ "transfers": [{ "order_id": "a1", "amount_minor": 1 }, { "order_id": "a2" }] }, "reject_invalid_arguments"],
+        [{ "transfers": [{ "order_id": "a1", "amount_minor": 1, "override": true }] }, "reject_invalid_arguments"]
+      ]
+    }
+  }
+}

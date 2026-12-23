@@ -2,11 +2,11 @@
 
 Status: Non-normative coverage index（非规范性覆盖索引）
 
-语料：`vectors.json`，格式版本 1，规范修订 1.0.6
+语料：`vectors.json`，格式版本 1，规范修订 1.0.7
 
 [English](COVERAGE.md)
 
-本索引说明 v1.0.6 的 48 个参考向量。原 26 条向量保持不变，新增 22 条风险优先级组合；参照器按既有 Binding 修正显式 readonly:false 被 GET 默认信号覆盖的问题。规范义务及建议以 [SPEC.md](../../SPEC.md) 和 [OpenAPI Binding](../../bindings/openapi.md) 为准；先选定适用 [Profile](../PROFILES.md)。
+本索引说明 v1.0.7 的 48 个参考向量。输入和预期结果与 v1.0.6 相同。[JavaScript 与 Python 的本地互操作检查](../interop/README.md)单独统计补充用例。本表的实现列仍留给外部实现的验证证据。规范义务及建议以 [SPEC.md](../../SPEC.md) 和 [OpenAPI Binding](../../bindings/openapi.md) 为准；先选定适用 [Profile](../PROFILES.md)。
 
 ## 不同证据能证明什么
 

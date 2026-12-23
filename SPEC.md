@@ -4,7 +4,7 @@ Status: Stable
 Ecosystem maturity: Early adoption
 Conformance: Self-assessment with machine-readable reference vectors
 Short name: ACC v1
-Specification release: 1.0.6
+Specification release: 1.0.7
 First standardized binding: OpenAPI (`x-agent-capability`)
 
 ## 1. Scope
@@ -219,6 +219,8 @@ Approval condition semantics:
 `approval.when` conditions are evaluated independently for each invocation. They do not express aggregate, rolling-window, cross-invocation, or sequence constraints. For example, `amount > 1000` does not prevent an agent from proposing multiple smaller operations whose cumulative effect exceeds 1000. Deployments whose risk model includes cumulative effects MUST enforce those constraints in the authoritative business or policy layer. They MUST NOT treat a per-invocation condition as an aggregate limit.
 
 ACC declares approval intent. It does not define who approves, where approval occurs, or how the business workflow is completed.
+
+**Informative note.** The format 1 reference outcome `allow` means only that the tested approval rules produced no approval intent. It grants no authority. For the authoring tools' handling of optional inputs and comparisons without a usable operand, see the [partial-input draft](proposals/approval-partial-inputs.md). Its tool outcomes do not add requirements to this release.
 
 An approval field or runtime-authored audit entry is not, by itself, independently verifiable evidence that approval occurred. ACC v1 does not standardize canonical serialization, digital signatures, issuer keys, freshness anchors, or replay protection for approval evidence. Deployments that require third-party verification MUST provide those semantics in a complementary approval, identity, or evidence protocol.
 

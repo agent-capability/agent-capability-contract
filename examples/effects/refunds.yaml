@@ -1,0 +1,127 @@
+openapi: 3.1.0
+info:
+  title: Refund actions with different consequences
+  version: 1.0.0
+  description: Synthetic fixed-currency service. The provider checks ownership, refundable balance and cumulative limits.
+paths:
+  /refunds/quote:
+    post:
+      operationId: quoteRefund
+      summary: Calculate a quote without writing a request or moving funds
+      x-agent-capability:
+        version: 1
+        enabled: true
+        scope: refund.quote
+        risk: {level: low}
+        subject: {required: true}
+        execution: {readonly: true, idempotent: true}
+        audit: {sensitive: true}
+      x-acc-effect-preview:
+        kinds: [read, compute]
+        target: refund.quote
+        cardinality: single
+        data: sensitive
+        reversibility: not_applicable
+        rationale: The result is limited to a quote for one authorized order without changing its state.
+      requestBody: {$ref: '#/components/requestBodies/Refund'}
+      responses:
+        '200': {description: Quote only}
+  /refunds/requests:
+    post:
+      operationId: requestRefund
+      summary: Record a pending request without moving funds
+      x-agent-capability:
+        version: 1
+        enabled: true
+        scope: refund.request.create
+        risk: {level: medium}
+        subject: {required: true}
+        approval:
+          when:
+            - {param: amount_minor, op: '>', value: 100000}
+        execution: {readonly: false, idempotent: false}
+        audit: {sensitive: true}
+      x-acc-effect-preview:
+        kinds: [request]
+        target: refund.request
+        cardinality: single
+        data: sensitive
+        reversibility: reversible
+        rationale: A pending request can be withdrawn before settlement. A large request merits review.
+      requestBody: {$ref: '#/components/requestBodies/Refund'}
+      responses:
+        '201': {description: Pending request recorded}
+  /refunds/settle:
+    post:
+      operationId: settleRefund
+      summary: Initiate one financial transfer
+      x-agent-capability:
+        version: 1
+        enabled: true
+        scope: refund.settle
+        risk: {level: high}
+        subject: {required: true}
+        approval: {required: true}
+        execution: {readonly: false, idempotent: false}
+        audit: {sensitive: true}
+      x-acc-effect-preview:
+        kinds: [transfer]
+        target: refund.settlement
+        cardinality: single
+        data: sensitive
+        reversibility: irreversible
+        rationale: A transfer may settle even if the response is lost. Reconcile before retrying.
+      requestBody: {$ref: '#/components/requestBodies/Refund'}
+      responses:
+        '202': {description: Accepted for settlement}
+  /refunds/batch:
+    post:
+      operationId: settleBatch
+      summary: Initiate several financial transfers
+      x-agent-capability:
+        version: 1
+        enabled: true
+        scope: refund.batch.settle
+        risk: {level: high}
+        subject: {required: true}
+        approval: {required: true}
+        execution: {readonly: false, idempotent: false}
+        audit: {sensitive: true}
+      x-acc-effect-preview:
+        kinds: [transfer]
+        target: refund.settlement
+        cardinality: bulk
+        data: sensitive
+        reversibility: irreversible
+        rationale: Review the complete batch. The service verifies each item and the aggregate amount.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [transfers]
+              properties:
+                transfers:
+                  type: array
+                  minItems: 1
+                  maxItems: 20
+                  items: {$ref: '#/components/schemas/Transfer'}
+      responses:
+        '202': {description: Batch received, individual results pending}
+components:
+  requestBodies:
+    Refund:
+      required: true
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Transfer'}
+  schemas:
+    Transfer:
+      type: object
+      additionalProperties: false
+      required: [order_id, amount_minor]
+      properties:
+        order_id: {type: string, minLength: 1}
+        amount_minor: {type: integer, minimum: 1}

@@ -1,6 +1,32 @@
 # Changelog
 
-## Unreleased
+## 1.0.7 - 2026-12-23
+
+[Detailed release notes](RELEASE_NOTES_v1.0.7.md)
+
+- Added local `acc explain`, `acc diff` and `acc simulate` alongside
+  `acc-validate`. Both executable names point to the same entry point. No
+  network calls, live policy lookups or business dispatch are involved.
+- Aligned the declaration schema with existing §4.6 requirements for
+  comparison values, numeric thresholds, nonempty path segments and array
+  membership. The validator also rejects non-JSON comparison operands. Standalone
+  Schema users may now see invalid declarations that the CLI already rejected.
+  Fixed final reference resolution for `exists`.
+- Warn on probable ACC field misspellings. Unknown fields remain ignored.
+  Strict jobs now fail on these warnings. Check the reported paths and
+  correct the source rather than relying on an inferred replacement.
+- Fixed order-dependent evaluation of partial inputs in the reference tools.
+  The [draft](proposals/approval-partial-inputs.md) and separate
+  [authoring cases](conformance/authoring/README.md) document `indeterminate`.
+  The 48 released vectors, format 1 decision labels and `version: 1` remain
+  unchanged. Only the corpus release marker advances to 1.0.7.
+- Added an opt-in [effect preview](proposals/effect-preview.md) for
+  `explain` and `diff`, with [examples](examples/effects/README.md) covering
+  sensitive reads, batch delivery, exports and financial settlement. The
+  annotation has no effect on validation, simulation or ACC v1 policy.
+- Added a repository-only [Python policy component and comparison](conformance/interop/README.md).
+  CI compares both implementations with fixed expected outcomes. The npm
+  package continues to run with Node.js alone.
 
 ## 1.0.6 - 2026-11-04
 

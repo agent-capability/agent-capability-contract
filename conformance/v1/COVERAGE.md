@@ -2,11 +2,11 @@
 
 Status: Non-normative coverage index
 
-Corpus: `vectors.json`, format version 1, specification release 1.0.6
+Corpus: `vectors.json`, format version 1, specification release 1.0.7
 
 [中文](COVERAGE.zh-CN.md)
 
-This index describes the 48 reference vectors in v1.0.6. The original 26 vectors retain their outcomes; 22 risk-precedence cases are added, and the oracle now respects the existing binding rule for explicit readonly:false on GET. Normative obligations and recommendations remain in [SPEC.md](../../SPEC.md) and the [OpenAPI binding](../../bindings/openapi.md). Choose the applicable [Profile](../PROFILES.md) first.
+This index describes the 48 reference vectors in v1.0.7. Their inputs and outcomes are unchanged from v1.0.6. The [local JavaScript and Python comparison](../interop/README.md) reports additional checks separately. The implementation columns here are reserved for evidence from an external implementation. Normative obligations and recommendations remain in [SPEC.md](../../SPEC.md) and the [OpenAPI binding](../../bindings/openapi.md). Choose the applicable [Profile](../PROFILES.md) first.
 
 ## What Each Layer Proves
 

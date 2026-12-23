@@ -58,12 +58,31 @@ the `acc-validate` authoring tool, and then expand to the included
 Run the published validator without installing it globally:
 
 ```bash
-npx --yes agent-capability-contract@1.0.6 validate ./openapi.yaml
+npx --yes agent-capability-contract@1.0.7 validate ./openapi.yaml
 ```
 
 The validator is a non-normative authoring aid. It does not replace the ACC
 specification, a complete OpenAPI linter, business authorization, or runtime
 conformance testing.
+
+## Review a change offline
+
+Install the package in a project and compare the included examples.
+
+```sh
+npm install --save-dev --save-exact agent-capability-contract@1.0.7
+examples=node_modules/agent-capability-contract/examples
+npx acc diff "$examples/review/before.yaml" "$examples/review/after.yaml"
+```
+
+Use `acc explain` to inspect declarations and `acc simulate` to evaluate
+approval intent for sample input. See the [offline review guide](QUICKSTART.md#5-review-a-change-offline).
+The original `acc-validate` command remains available.
+
+Use [sensitive reads, exports, notifications and refunds](examples/effects/README.md)
+to try optional `--review-effects` checks. The preview leaves ACC v1 decisions
+unchanged. A [local JavaScript and Python comparison](conformance/interop/README.md)
+checks the underlying policy results.
 
 ## OpenAPI Binding
 
@@ -84,7 +103,7 @@ x-agent-capability:
 
 See [SPEC.md](SPEC.md) for the normative core field model, [Binding Requirements](bindings/README.md) for the interface every binding must define, and [OpenAPI Binding](bindings/openapi.md) for the first carrier-specific mapping.
 
-ACC v1 declarations use `version: 1`. Exact specification revisions use repository tags such as `v1.0.5`; product or runtime versions are separate.
+ACC v1 declarations use `version: 1`. Exact specification revisions use repository tags such as `v1.0.7`; product or runtime versions are separate.
 
 ## Implement ACC
 
@@ -121,8 +140,9 @@ DESIGN_RATIONALE.md           Why ACC stays small and where adjacent concerns be
 DESIGN_RATIONALE.zh-CN.md     Chinese design rationale and boundaries
 LANDSCAPE.md                  Non-normative map of adjacent protocols and governance layers
 IMPLEMENTATIONS.md            Known implementations and claim language
-RELEASE_NOTES_v1.0.6.md       Current ACC v1 patch release summary
-RELEASE_NOTES_v1.0.5.md       Previous ACC v1 patch release summary
+RELEASE_NOTES_v1.0.7.md       Current ACC v1 patch release summary
+RELEASE_NOTES_v1.0.6.md       Previous ACC v1 patch release summary
+RELEASE_NOTES_v1.0.5.md       Earlier ACC v1 patch release summary
 RELEASE_NOTES_v1.0.4.md       Earlier ACC v1 patch release summary
 RELEASE_NOTES_v1.0.3.md       Earlier ACC v1 patch release summary
 RELEASE_NOTES_v1.0.2.md       Earlier ACC v1 patch release summary

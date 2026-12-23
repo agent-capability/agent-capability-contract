@@ -51,8 +51,10 @@ if (!changelog.includes(`## ${release} -`)) {
   failures.push(`CHANGELOG.md: current release ${release} is missing`);
 }
 
-if (packageJson?.bin?.['acc-validate'] !== 'bin/acc-validate.mjs') {
-  failures.push('package.json: acc-validate binary entry is missing or incorrect');
+for (const name of ['acc', 'acc-validate']) {
+  if (packageJson?.bin?.[name] !== 'bin/acc-validate.mjs') {
+    failures.push(`package.json: ${name} binary entry is missing or incorrect`);
+  }
 }
 
 if (!existsSync(validatorPath)) {
@@ -64,7 +66,10 @@ if (!existsSync(validatorPath)) {
 for (const requiredPackageFile of [
   'lib/',
   'schemas/acc.v1.schema.json',
+  'schemas/experimental/effect-preview.schema.json',
+  'examples/effects/',
   'examples/openapi-order-service.yaml',
+  'examples/review/',
   'QUICKSTART.md',
   'QUICKSTART.zh-CN.md',
 ]) {

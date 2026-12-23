@@ -34,8 +34,10 @@ Link the proposal or issue when applicable. Describe the compatibility
 impact, tests run and any untested behavior. Maintainers review the change
 against the criteria below and the [governance process](GOVERNANCE.md).
 The [Check workflow](.github/workflows/check.yml) runs the locked install,
-audit and `npm run check` on pushes and pull requests. The `check` job is
-required on `main`. Branch protection currently permits a merge without
+audit, `npm run check` and `npm run interop:check` on pushes and pull requests.
+The [cross-language check](conformance/interop/README.md) also needs Python 3.9+
+as `python3`. The installed CLI and Node tests do not require Python.
+The `check` job is required on `main`. Branch protection currently permits a merge without
 an independent approving review.
 
 Add a regression test for a validator or checker correction. When a change
